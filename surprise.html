@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Link Surprise</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 100px;
+    }
+    a {
+      font-size: 20px;
+      color: blue;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    #surprise {
+      display: none;
+      margin-top: 30px;
+      font-size: 28px;
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<a onclick="showSurprise()">Klik di sini untuk kejutan 🎉</a>
+
+<div id="surprise">🎉 Selamat 17 Agustus! 🇮🇩</div>
+
+<script>
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+  for (let i = 0; i < 30; i++) {
+    let confetti = document.createElement("div");
+    confetti.innerHTML = "🎊";
+    confetti.style.position = "fixed";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.top = "-50px";
+    confetti.style.fontSize = "24px";
+    confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+    document.body.appendChild(confetti);
+  }
+}
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}`;
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
